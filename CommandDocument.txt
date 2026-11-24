@@ -1,0 +1,288 @@
+modes commands																description
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+enable																	enter to privilage mode
+configure terminal 															enter to global mode(privilage mode needed)
+interface (gig or fast or serial) (number)												enter to interface command mode(global mode needed)
+interface range (gig or fast or serial) (0/number - number) like (fastEthernet 0/1 - 24) 						enter to range interface command mode
+interface range (gig or fast or serial) (0/number - number) , (gig or fast) (number) like (fastEthernet 0/1 - 5 , fastEthernet 0/11)	enter to range interface command mode
+interface port-channel (number)														enter to interface port-channel config(2 or more ports in 1 port config)(in global mode)
+line console (number usually 0)														enter console line(in global mode)
+line vty <number>															enter to vty configuration mode (in global mode)(enable secret needed)
+exit																	exit from any mode to above
+
+overall commands					description
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+hostname (name)						choose name for your device(in global mode)
+do (command)						do command in another mode(like in global mode do command for privilage mode)
+show (command) | begin (with any thing) 		show lines begin with specific things (like show run | begin line)
+show (command) | include (with any thing) 		show lines include specific things (like show run | include ip route)
+show (command) | section (with any thing) 		show section lines specific things (like show run | include ip route)
+description (note)					take a note for every innterfaces(interface mode needed)
+no shutdown						up your link in interfaces(interface mode needed)
+shutdown						down your link in interfaces(interface mode needed)
+show running-config					see running-config like desc,speed,duplex,...(in ram)
+show startup-config					see startup-config (in flash)
+show users						see users (in privilage mode)
+show clock						show time(in privilage mode)
+show int (gig or fast or serial)			show interface information (in privilage mode)
+set clock (time)(date)					set time manually(in privilage mode)
+ntp server (ip)						set ntp server for configure time auto (in global mode)
+ntp master						set this device ntp server
+*copy running-config startup-config/write		copy your changes in flash(privilage mode needed)*
+
+
+ip and media commands					description
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+show ip interface brief 				see ip sets for interfaces and uplink(in privilage mode)
+show interface (fast or gig or serial) (number)		see detail of each port(in privilage mode)
+ip address (ip) (mask)					set ip for interface(interface mode needed)
+interface vlan (number)					enter to vlan interface mode(you can set ip for switch in vlan with ip address command)
+ip name-server (ip)					set dns server (in global mode)
+ip default-gateway (ip)					set default-gateway (usually in switch)(in global mode)
+ip domain-name (domain name)				set domain name(in global mode)
+ip ssh version (number)					change version support for use ssh(in global mode)
+media-type -						changing media type tp sfp or rj45 in any interfaces (interface mode needed)
+speed (number)						set speed in interfaces(interface mode needed)
+duplex (number)						set duplex in interfaces(interface mode needed)
+no speed/duplex						set speed/duplex auto in interfaces
+
+
+cdp and ldp commands					description
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+show cdp						see cdp(Cisco Discovery Protocol) info(in global mode)
+cdp run							run cdp(no at first can turn off cdp)(in global mode)
+cdp enable						enable cdp in interfaces(no at first can turn off cdp in interfaces)(interface mode needed)
+lldp run						run lldp(Link Layer Discovery Protocol)(in global mode)
+lldp receive/transmit					enable lldp receive or transmit in interfaces(no at first can turn off cdp in interfaces)(interface mode needed)
+
+
+Authentication commands					description
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+username (user) password (pass)/secret(5)(pass)		set username and normal or secret (5) password for login local(in global mode)
+login local						enable auth with userame and passwordA(in console mode or vty mode)(username and password command needed)
+username (user) privilage (0-15) secret (pass)		set username with selected privilage and password for login local(in global mode)
+enable secret (5) (pass)				set password for privilage mode(in global mode)
+login							enable auth with user neme (in console mode)(password command needed)
+password (pass)						set password for login(in console configuration mode)
+service password-encription				encript your password and cant see in show run (in global mode)
+privilage exec level (number)				change access level in privilage mode(like privilage exec level 5 show running-config)
+aaa new-model
+radius server (name)
+address ipv4 (ip)
+key (key)
+aaa authuntication enable defult group raduis
+
+
+telnet and ssh commands					description
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+line console <number>					enter to console configuration mode (in global mode)
+line vty <number>					enter to vty configuration mode (in global mode)(enable secret needed)
+username (user) password (pass)/secret(5)(pass)		set username and normal or secret (5) password for login local(in global mode)
+login local						enable auth with userame and passwordA(in console mode or vty mode)(username and password command needed)
+crypto key generate rsa					generate rsa key (in global mode)(hostname and domain name needed for have unique FQNA(key name))
+ip ssh version (number)					change version support for use ssh(in global mode)
+transport input/output (none/all/telnet/ssh)		set input and output transport(in vty configure mode)
+
+
+password-recovery commands				description
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+how go to rammon mode in router?			turn off your device and console with cable and press ctrl+c or ctrl+break/pause
+confreg 0x2142						boot without vram configs command(in rammon mode)
+boot							boot your device(in rammon mode)
+copy startup-config running-config			back up your data from flash(in privilage mode)
+config-register 0x2102					change boot mode to default
+how go to rammon mode in switch?			turn off your device and console with cable and press mode button behind off your switch
+flash_init						mount your flash(in rammon mode)
+dir flash:						show flash contents(in rammon mode and privilage mpde)
+rename flash:config.text flash:config.old		change config file name for raw boot(in rammon mode)
+boot							boot your device(in rammon mode)
+copy flash: running-config				copy your config from flash to your running config(after press enter write your file name like config.old)(in privilage mode)
+no service password-recovery				disable password recovery (in global mode)
+secure boot-image					hide your ios in flash(in global mode)
+secure boot-config					hide your config.txt in flash (in global mode)
+erase startup-config					to delete every config(reset tour switch or router)(in global mode)
+delete flash:/vlan.dat *TIP*				delete all vlans(in privilage mode)
+
+
+
+restore ios commands					description
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+tftp server needed					with app in windows or tfpf server
+spanning-tree portfast					disable waiting time in switch in interface which connected to router(interface mode neede)
+tftpdnld						download from tftp server(in rammon mode)
+set							see your config for tftpdnld(in rammon mode)
+boot system (flash/tftp) (filename)			change ios boot from tftp or flash(in global mode)
+copy start tftp						copy flash config to tftp server(in global mode)
+copy tfpt start						copy tftp config in server to flash config(overwrite)(in global mode)
+copy tftp run						copy tftp config in server to rom configs(merge)(in global mode)
+
+
+routing commands								description
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+show ip route									show routing table(in privilage mode)
+ip route (dest ip) (mask) (exit interface or ip next hop) ((AD))		add static route into routing table(in global mode)
+RIP--------------------------------------------------------------------------------------------------------------------------------
+	router rip								enable RIP protocol in router(in global mode)
+	version (1/2)								choose version for RIP(in config-router mode)
+	no auto-summary								do not summarizaion for RIP(in config-router mode)
+	network (ip)								set ip for RIP(in config-router mode)
+OSPF-------------------------------------------------------------------------------------------------------------------------------
+	router ospf (1-65535)							enable OSPF protocol in router(in global mode)
+	router-id (id in ip format)						set id for routing with OSPF (in config-router mode)
+	network (ip)(wild card mask)(area)					set ip for config ospf on it (in config-router mode)
+	debug ip ospf (adj/events)						debug ospf and log (in privilage mode)
+	show ip ospf neighbor							show neighbors for ospf (in global mode)
+	passive-interface (default/interface/gig/serial)			disable ospf in interface(in interface mode)
+	ip ospf network point-to-point						show loopback as a range of ip not single ip in ospf
+	ip ospf (number) area (number)						enable ospf in interface(in interface mode)
+	ip ospf priority (number)						set priority for each router(in interface mode)
+	clear ip ospf process							reset ospf(privilage mode)
+	show ip ospf interface brief						see cost of every interface(privilage mode)
+	ip ospf cost (number)							change ospf cost for every interface(in interface mode)
+	auto-cost reference-bandwidth (number)					change referense bandwidth for calc cost in ospf (cost = reference bandwidth / interface bandwidth)(in config-touter mode)
+	default-information originate						for edge router or ABDR(in config-touter mode)
+	area (number) range (ip) (subnet mask)					set range ip for ospf(usually for loopback or lan)(in config-touter mode)
+
+vlan commands									description
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+show mac address-table								(in privilage mode)
+show vlan brief									(in privilage mode)
+show interface trunk								(in privilage mode)
+show vtp status									(in privilage mode)
+vlan (number)									create new vlan(enter config-vlan mode)(in global mode)(in realtiy you can create vlans like with vlan 10-100)
+name (name)									set name for vlan(in config-vlan mode)
+switchport access vlan (number)							change this interface belongs specific vlan(in interface mode)(you can run without create vlan)
+switchport mode trunk/access/dynamic desirable/dynamic auto			change interface into trunk or etc(in interface mode)
+switchport nonegotiate								disable DTP(Dynamic Trunking Protocol)(in interface mode)
+switchport trunk encapsulation (dot1q/is1/negotiate)				chane to dot1q for use this interface trunk(in interface mode)
+switchport trunk native vlan (number)						change number of native vlan trunk(in interface mode)
+switchport trunk allowed vlan(all/none/number)					change allowed vlan in interface(in interface mode)
+VTP-----------------------------------------------------------------------------------------------------------------------------------------
+	vtp mode (server/client/transparent)					change vtp mode(in global mode)
+	vtp domain (name)							set domain for vtp(in global mode)
+	vtp version (1-3)							change vtp version(in global mode)
+	delete flash:/vlan.dat							delete all vlans(in privilage mode)
+	state suspend *GNS3 command*						suspend vlan(in config-vlan mode)
+
+ROAS and SVI (two way for inter-vlan routing) commands				description
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ROAS(Router On A Stick)-------------------------------------------------------------------------------------------------------------------------------------
+	interface (gig / fa /...) .(number)					create sub-interface with dedicated number(enter to config-subif mode)(in global mode)
+	encapsulation dot1q (number)						change encapsulation from ethernet(negotiate) to 802.1q and set vlan id(for receive 802.1q packets)(in config-subif mode)
+	ip address (ip) (mask)							set ip address for sub-interface(in config-subif mode)
+	encapsulation dot1q (native vlan number) native				create native vlan sub interface(in config-subif mode)
+SVI(Switch Virtual Interface)------------------------------------------------------------------------------------------------------------------------------
+	interface vlan (number)							create ip interface for your vlan(enter config-if mode)(in global mode)
+	ip address (ip) (mask)							set ip address for interface vlan (in config-if mode)
+SWITCH INTER VLAN COMMANDS---------------------------------------------------------------------------------------------------------------------------------
+	ip routing								enable routing in multilayer switch(in global mode)
+	no switchport								disable switchport for an interface in multilayer switch(in interface mode)
+
+HSRP commands								description
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+show standby								(in privilage mode)
+int vlan (number)							create ip interface for your vlan(enter config-if mode)(in global mode)
+ip address (ip) (mask)							set ip address for interface vlan (in config-if mode)
+standby (group number) ip (ip)						enable HSRP with group number and ip for an interface(in interface mode)
+standby (group number) priority (priority number default=100)		change priority for HSRP for an interface(in interface mode)
+standby (group number) preempt						enable preempt for changing active and standby(in interface mode)
+standby (group number) timer (hello timer) (wait timer)			change hello and wait timer(in interface mode)
+standby version (1-2)							change version HSRP(in interface mode)
+
+DHCP commands									description
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ip dhcp pool (name for dhcp)							create new dhcp pool(enter dhcp-config mode)(in global mode)
+network (ip) (mask)								define network for dhcp pool(in dhcp-config mode)
+default-router (ip)								change default-gateway/router(in dhcp-config mode)
+dns-server (dns)								change dns server(in dhcp-config mode)
+ip dhcp excluded-address(startRange of IPexclude)(endRange of IPexclude)	exclude range of ip for dhcp(in dhcp-config mode)
+ip dhcp excluded-address (ip)							exclude ip for dhcp(in dhcp-config mode)
+ip helper-address (ip for dhcp)							add ip for DHCP Relay Agent in sub-interface or interface vlan(in sub-interface mode)
+clear ip dhcp conflict *							(in privilage mode)
+
+Spanning-Tree-Protocol(STP) commands							description
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+show spaning tree [vlan (number)]							(in privilage mode)
+spanning-tree vlan 1 priority (4096 * (1-15))						change priority for change root bridge(in global mode)
+spanning-tree portfast default								disable timer for spanning tree(in global mode)
+spanning-tree portfast									disable timer for interface(in interface mode)
+spanning-tree bpdugaurd enable								enable bpdu guard for interface(in interface mode)
+spanning-tree pathcost method (short/long)*GNS3 command*				change cost to 20000/2000/200/20/2(in global mode)
+spanning-tree vlan (number) root (primary/secondary)					set primary/secondary root(in global mode)
+spanning-tree mode rapid-pvst								change mode to Rapid STP(in global mode)
+
+EtherChannel commands									description
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+show etherchannel summary								(in privilage mode)
+interface port-channel (number)								enter to interface port-channel config(in global mode) *note:2 or more ports in 1 port config
+layer 2 EtherChannel commands---------------------------------------------------------------------------------------------------------------------------------------------
+	static EtherChannel-----------------------------------------------------------------------------------------------------------------------------------------------
+	channel-group (number) mode (on)						enable static EtherChannel but you need check both speed and mode and etc(in interface mode)
+	PAgP(Port Aggregation Protocol)-----------------------------------------------------------------------------------------------------------------------------------
+	channel-group (number) mode (auto/desirable)					you can't choose auto for both(in interface mode) *note:only auto/desirable or both desirable
+	LACP(Link Aggregation Control Protocol)---------------------------------------------------------------------------------------------------------------------------
+	channel-group (number) mode (active/passive)					you can't choose active for both(in interface mode) *note:only active/passive or both passive
+layer 3 EtherChannel commands---------------------------------------------------------------------------------------------------------------------------------------------
+	no switchport									disable switchport for an interface in multilayer switch(in interface mode)
+	static EtherChannel-----------------------------------------------------------------------------------------------------------------------------------------------
+	channel-group (number) mode (on)						enable static EtherChannel but you need check both speed and mode and etc(in interface mode)
+	PAgP(Port Aggregation Protocol)-----------------------------------------------------------------------------------------------------------------------------------
+	channel-group (number) mode (auto/desirable)					you can't choose auto for both (in interface mode) *note:only auto/desirable or both desirable
+	LACP(Link Aggregation Control Protocol)---------------------------------------------------------------------------------------------------------------------------
+	channel-group (number) mode (active/passive)					you can't choose active for both(in interface mode) *note:only active/passive or both passive
+	interface port-channel (number)								enter to interface port-channel config(in global mode) *note:2 or more ports in 1 port config
+	ip address (ip) (mask)								set ip address for interface(in port channel interface mode)
+
+port-channel load-balance (dst-ip/dst-mac/src-dst-ip/src-dst-mac/src-ip/src-mac)	change way of load balance(in global mode)*note:default on src-dst-mac but suggest set on src-dst-ip
+
+Security Commands										description
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Port-Security Commands-------------------------------------------------------------------------------------------------------
+	show mac address-table									(in privilage mode)
+	show port-security									(in privilage mode)
+	show port-security int (fast or gig) (number)						(in privilage mode)
+	switchport mode access									you cant secure dynamic ports(in interface mode)*note:usually dont use port security on truck
+	switchport port-security								enable port-security(in interface mode)*note:if user try to send mac port error-disable and you must shut and no shut
+	switchport port-security maximum (number)						change maximum max address for port-security (mac address table)(in interface mode)
+	switchport port-security mac-address (mac-address)					add mac address to mac address table(in interface mode)
+	switchport port-security mac-address sticky						add mac address auto(in interface mode)
+	switchport port-security violation (shutdown/protect/restrict)				change port-security violation(behavior with attack)(in interface mode)*note:restrict {with log} and protect {without log} only last mac disable and another can go throw
+	errordisable recovery cause psecure-violation *gns3 command*
+	errordisable recovery interval (time->second) *gns3 command*
+
+DHCP Snooping------------------------------------------------------------------------------------------------------------------
+	show ip dhcp snooping									(in privilage mode)
+	show ip dhcp snooping database								(in privilage mode)
+	ip dhcp snooping									enable dhcp snooping against dhcp spoofing and untrust all interfaces(in global mode)
+	ip dhcp snooping vlan (number)								enable dhcp snooping for specific vlan(in interface mode)
+	ip dhcp snooping trust									trust specific interface(in interface mode)
+	ip dhcp snooping limit rate (number)							set limit rate for every interface(in interface mode)
+	no ip dhcp snooping information option							disable relay agent for snooping (in global mode)
+
+Dynamic Arp Inspection(against man in the middle)-----------------------------------------------------------------------------------------
+	ip arp inspection vlan (vlan-range)							enable arp inspection in vlan(in global mode)
+	ip arp inspection trust									trust interface for arp inspection(in interface mode)
+	arp access-list (my-arp-acl) *gns3 command*						enter access list mode(in global mode)
+	permit ip host (sender-ip) mac host (sender-mac) [log] *gns3 command*			(in access-list mode)
+	ip arp inspection filter (my-arp-acl) vlan (vlan-rang) [static] *gns3 command*		(in global mode)
+
+	Ip Source Guard----------------------------------------------------------------------------------------------------------------------------
+	show ip verify source (gig or fast)							(in privilage mode)
+	ip verify sourse [port-sequrity]							check ip and mac address for ip requests(in interface mode)
+	ip source binding (mac-address) vlan (vlanID) (ip address) interface (gig or fast,...)	add a source for verify staticly(in global mode)
+
+ACL(AccessControlList){standard/extended/named}									description
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+show access-list												(in privilage mode)
+standard/extended ACL-------------------------------------------------------------------------------------------------------------------------------
+	access-list (standard 1-99/extended 99-199) (deny/permit/remark) ({host} ip) {log*gns3 command*}	create new access-group with rules(in global mode) *note:we have implicit Deny All in all of access groups *note2:for edit access list you have to delete with no access list (number) then create again with new rules
+	ip access-group (group-number) (in/out)									join interface into access-group(in interface mode) *note:if you want define rule inbound and you have ROAS you have to enter sub-interface like 0/0/0.10
+named ACL-------------------------------------------------------------------------------------------------------------------------------------------
+	ip access-list (standard) (name) 									create new named access-group with rules(in global mode)(enter (config-std-nacl)#)
+	{rule-number} (deny/permit/remark) ({host} ip)								create rule for named access-group (config-std-nacl)# *note:for delete rule enter no (rule-number)
+	ip access-group (group-name) (in/out)									join interface into named access-group(in interface mode) *note:if you want define rule inbound and you have ROAS you have to enter sub-interface like 0/0/0.10
+
+
+
+
+
