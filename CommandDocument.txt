@@ -274,14 +274,20 @@ Dynamic Arp Inspection(against man in the middle)-------------------------------
 ACL(AccessControlList){standard/extended/named}									description
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 show access-list												(in privilage mode)
-standard/extended ACL-------------------------------------------------------------------------------------------------------------------------------
-	access-list (standard 1-99/extended 99-199) (deny/permit/remark) ({host} ip) {log*gns3 command*}	create new access-group with rules(in global mode) *note:we have implicit Deny All in all of access groups *note2:for edit access list you have to delete with no access list (number) then create again with new rules
+standard ACL-------------------------------------------------------------------------------------------------------------------------------
+	access-list (standard 1-99) (deny/permit/remark) ({host} ip) {log*gns3 command*}			create new standard-access-group with rules(in global mode) *note:we have implicit Deny All in all of access groups *note2:for edit access list you have to delete with no access list (number) then create again with new rules
 	ip access-group (group-number) (in/out)									join interface into access-group(in interface mode) *note:if you want define rule inbound and you have ROAS you have to enter sub-interface like 0/0/0.10
+	access-class (group-number) (in/out)									join vty interface into access-group(in vty configuration mode)
+extended ACL-------------------------------------------------------------------------------------------------------------------------------
+	access-list (extended 99-199) (deny/permit/remark) (protocol) (source) (destination) {eq (port)}	create new extended-access-group with rules(in global mode)
+	ip access-group (group-number) (in/out)									join interface into access-group(in interface mode)
+	access-class (group-number) (in/out)									join vty interface into access-group(in vty configuration mode)
 named ACL-------------------------------------------------------------------------------------------------------------------------------------------
-	ip access-list (standard) (name) 									create new named access-group with rules(in global mode)(enter (config-std-nacl)#)
-	{rule-number} (deny/permit/remark) ({host} ip)								create rule for named access-group (config-std-nacl)# *note:for delete rule enter no (rule-number)
+	ip access-list (standard/extended) (name/number) 							create new named access-group(in global mode)(enter (#config-std-nacl))
+	{rule-number} (deny/permit/remark) ({host} ip)								create standard rule for named access-group (#config-std-nacl) *note:for delete rule enter no (rule-number)
+	{rule-number} (deny/permit/remark) (protocol) (source) (destination) {eq (port)}			create extended rule for named access-group (#config-std-nacl)
 	ip access-group (group-name) (in/out)									join interface into named access-group(in interface mode) *note:if you want define rule inbound and you have ROAS you have to enter sub-interface like 0/0/0.10
-
+	ip access-class (group-number) (in/out)									join vty interface into access-group(in vty configuration mode)
 
 
 
