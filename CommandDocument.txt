@@ -127,11 +127,11 @@ RIP-----------------------------------------------------------------------------
 	no auto-summary								do not summarizaion for RIP(in config-router mode)
 	network (ip)								set ip for RIP(in config-router mode)
 OSPF-------------------------------------------------------------------------------------------------------------------------------
+	show ip ospf neighbor							(in privilage mode)
 	router ospf (1-65535)							enable OSPF protocol in router(in global mode)
 	router-id (id in ip format)						set id for routing with OSPF (in config-router mode)
 	network (ip)(wild card mask)(area)					set ip for config ospf on it (in config-router mode)
 	debug ip ospf (adj/events)						debug ospf and log (in privilage mode)
-	show ip ospf neighbor							show neighbors for ospf (in global mode)
 	passive-interface (default/interface/gig/serial)			disable ospf in interface(in interface mode)
 	ip ospf network point-to-point						show loopback as a range of ip not single ip in ospf
 	ip ospf (number) area (number)						enable ospf in interface(in interface mode)
@@ -271,7 +271,8 @@ Dynamic Arp Inspection(against man in the middle)-------------------------------
 	ip verify sourse [port-sequrity]							check ip and mac address for ip requests(in interface mode)
 	ip source binding (mac-address) vlan (vlanID) (ip address) interface (gig or fast,...)	add a source for verify staticly(in global mode)
 
-ACL(AccessControlList){standard/extended/named}									description
+
+ACL(AccessControlList){standard/extended/named}	Commands							description
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 show access-list												(in privilage mode)
 standard ACL-------------------------------------------------------------------------------------------------------------------------------
@@ -285,9 +286,49 @@ extended ACL--------------------------------------------------------------------
 named ACL-------------------------------------------------------------------------------------------------------------------------------------------
 	ip access-list (standard/extended) (name/number) 							create new named access-group(in global mode)(enter (#config-std-nacl))
 	{rule-number} (deny/permit/remark) ({host} ip)								create standard rule for named access-group (#config-std-nacl) *note:for delete rule enter no (rule-number)
-	{rule-number} (deny/permit/remark) (protocol) (source) (destination) {eq (port)}			create extended rule for named access-group (#config-std-nacl)
+	{rule-number} (deny/permit/remark) (protocol) (sourceIP) (destinationIP) {eq (port)}			create extended rule for named access-group (#config-std-nacl)
 	ip access-group (group-name) (in/out)									join interface into named access-group(in interface mode) *note:if you want define rule inbound and you have ROAS you have to enter sub-interface like 0/0/0.10
 	ip access-class (group-number) (in/out)									join vty interface into access-group(in vty configuration mode)
+
+
+NAT(NetworkAddressTranslation) AND PAT(PortAddressTranslation) And PortForwarding commands			description
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+show ip nat translation												(in privilage mode)
+Static NAT---------------------------------------------------------------------------------------------------------------------------
+	ip nat inside/outside											set inside/outside nat interface(in interface mode)
+	ip nat inside source static (sourceIP) (destinationIP)							set static NAT with one source and destination IP(in global mode)
+Dynamic NAT--------------------------------------------------------------------------------------------------------------------------
+	ip nat pool (poolname) (startRangeIP) (EndRangeIp) network (subnetMask)					add DynamicNatPool(in global mode)
+	ip nat inside source list (ACLNameORNumber) pool{/interface} (poolname){/interfacename}			set Dynamic NAT with one DynamicNatPool{orOneInterface}(in global mode) *note:ACL nedded-> access-list (ACLNumber) permit any
+PAT----------------------------------------------------------------------------------------------------------------------------------
+	ip nat inside source list (ACLNameORNumber) pool{/interface} (poolname){/interfacename}	overload	set PAT with one DynamicNatPool{orOneInterface}(in global mode)
+PortForwarding-----------------------------------------------------------------------------------------------------------------------
+	ip nat inside source static tcp (InsideIP) (InsidePort) (outSideIP) (outSidePort)			set PortForwarding(in global mode)
+
+IPV6 commands									description
+------------------------------------------------------------------------------------------------------------------------------------------------------
+show ipv6 interface brief 							(in privilage mode)
+show ipv6 neighbors								(in privilage mode)(NDP Neighbor Discovery Protocol)
+show ipv6 Protocols								(in privilage mode)
+ping ipv6 (ipv6)								(in privilage mode)
+traceroute ipv6 (ipv6)								(in privilage mode)
+ipv6 unicast-routing								enable ipv6 routing(in global mode)
+ipv6 address (ipv6)/(mask)							set ipv6 for interface(interface mode needed)
+ipv6 address (ipv6) linl-local							set link-local ipv6 for interface(interface mode needed)
+static-route----------------------------------------------------------------------------------------------------------------------------
+	ipv6 route (ipv6)/(mask) (ipv6)						set default/static-route for ipv6 (in global mode)
+OSPF------------------------------------------------------------------------------------------------------------------------------------
+	show ipv6 ospf neighbor							(in privilage mode)
+	ipv6 router ospf (1-65535)						enable OSPF protocol for ipv6 in router(in global mode)
+	ipv6 ospf (ospfNumber) area (areaNumber)				create ipv6 ospf with number and area(in interface mode)(enter config-router mode) 
+	router-id (id in ipv4 format)						set id for routing with OSPF (in config-router mode) 
+	router-id (id in ip format)						set id for routing with OSPF (in config-router mode)
+	network (ip)(wild card mask)(area)					set ip for config ospf on it (in config-router mode)
+	clear ipv6 ospf process							reset ospf(privilage mode)
+ipv6 name-server (ipv6)								set dns server (in global mode)
+ipv6 default-gateway (ipv6)							set default-gateway (usually in switch)(in global mode)
+ipv6 domain-name (domain name)							set domain name(in global mode)
+ipv6 ssh version (number)							change version support for use ssh(in global mode)
 
 
 
