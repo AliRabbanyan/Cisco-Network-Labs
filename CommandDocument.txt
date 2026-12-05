@@ -330,6 +330,7 @@ ipv6 default-gateway (ipv6)							set default-gateway (usually in switch)(in glo
 ipv6 domain-name (domain name)							set domain name(in global mode)
 ipv6 ssh version (number)							change version support for use ssh(in global mode)
 
+WLC command in switch---->option 43 ip (WLC IP)					set WLC in switch(in dhcp-config mode)
 
 
 
