@@ -332,5 +332,17 @@ ipv6 ssh version (number)							change version support for use ssh(in global mod
 
 WLC command in switch---->option 43 ip (WLC IP)					set WLC in switch(in dhcp-config mode)
 
-
-
+SYSLog commands														description
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+logging (ip)														send logs for server or etc with ip (in global mode)
+logging trap (levelNumber)												send logs with your level(in global mode)
+terminal monitor *gns3 command*												show logs in ssh(and other) terminals(in privilage mode)
+SNMPv2c----------------------------------------------------------------------------------------------------------------------------------
+	show snmp
+	snmp-server community (name) ro/rw										create snmp server in readonly/readwrite mode(in global mode)
+	snmp-server host (ip) (name) *gns3 command*									add agent to snmp with ip(in global mode)
+	snmp-server host enable traps config *gns3 command*								monitor configs(in global mode)
+SNMPv3-----------------------------------------------------------------------------------------------------------------------------------
+	snmp-server group (groupname) v3 auth/noauth/priv *gns3 command*						create snmp (authNoPriv/noAuthNoPriv/authPriv)(in global mode)
+	snmp-server user (username) (groupname) v3 {auth sha (password)} {priv aes 256 (privCode)} *gns3 command*	add agent to snmp with ip(in global mode)
+	snmp-server host enable traps config *gns3 command*								(in global mode)
